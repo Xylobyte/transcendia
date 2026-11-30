@@ -28,3 +28,8 @@ pub use windows::toggle_modifiers;
 pub use macos::tray_icon_image;
 #[cfg(target_os = "windows")]
 pub use windows::tray_icon_image;
+
+#[cfg(target_os = "macos")]
+pub use macos::wgpu_config;
+#[cfg(target_os = "windows")]
+pub use windows::wgpu_config;

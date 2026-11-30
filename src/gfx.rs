@@ -21,6 +21,7 @@ use std::num::NonZeroU32;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use winit::window::Window;
+use crate::platform_specifics::wgpu_config;
 
 /// Field order matters: the painter (surface) must drop before the window.
 pub struct Gfx {
@@ -40,9 +41,11 @@ impl Gfx {
             ctx.all_styles_mut(|s| s.visuals.panel_fill = egui::Color32::TRANSPARENT);
         }
 
+        let config = wgpu_config();
+
         let mut painter = pollster::block_on(egui_wgpu::winit::Painter::new(
             ctx.clone(),
-            WgpuConfiguration::default(),
+            config,
             transparent,
             RendererOptions::default(),
         ));

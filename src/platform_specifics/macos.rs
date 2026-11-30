@@ -15,6 +15,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+use egui_wgpu::WgpuConfiguration;
 use crate::events::UserEvent;
 use global_hotkey::hotkey::Modifiers;
 use image::{DynamicImage, ImageResult};
@@ -93,4 +94,8 @@ pub fn toggle_modifiers() -> Modifiers {
 
 pub fn tray_icon_image() ->  ImageResult<DynamicImage> {
     image::load_from_memory(include_bytes!("../../icons/Logo_BW.png"))
+}
+
+pub fn wgpu_config() -> WgpuConfiguration {
+    WgpuConfiguration::default()
 }

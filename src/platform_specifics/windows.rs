@@ -15,6 +15,8 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+use egui_wgpu::wgpu::{Backends, Dx12SwapchainKind};
+use egui_wgpu::{WgpuConfiguration, WgpuSetup};
 use global_hotkey::hotkey::Modifiers;
 use image::{DynamicImage, ImageResult};
 
@@ -22,6 +24,22 @@ pub fn toggle_modifiers() -> Modifiers {
     Modifiers::CONTROL | Modifiers::SHIFT
 }
 
-pub fn tray_icon_image() ->  ImageResult<DynamicImage> {
+pub fn tray_icon_image() -> ImageResult<DynamicImage> {
     image::load_from_memory(include_bytes!("../../icons/128x128.png"))
+}
+
+pub fn wgpu_config() -> WgpuConfiguration { 
+    let mut config = WgpuConfiguration::default();
+
+    if let WgpuSetup::CreateNew(ref mut setup) = config.wgpu_setup {
+        setup.instance_descriptor.backends = Backends::DX12;
+
+        setup
+            .instance_descriptor
+            .backend_options
+            .dx12
+            .presentation_system = Dx12SwapchainKind::DxgiFromVisual;
+    }
+
+    config
 }
