@@ -23,3 +23,8 @@ pub mod windows;
 pub use macos::toggle_modifiers;
 #[cfg(target_os = "windows")]
 pub use windows::toggle_modifiers;
+
+#[cfg(target_os = "macos")]
+pub use macos::tray_icon_image;
+#[cfg(target_os = "windows")]
+pub use windows::tray_icon_image;

@@ -17,6 +17,7 @@
  */
 use crate::events::UserEvent;
 use global_hotkey::hotkey::Modifiers;
+use image::{DynamicImage, ImageResult};
 use log::error;
 use winit::event_loop::EventLoopBuilder;
 use winit::window::WindowAttributes;
@@ -88,4 +89,8 @@ pub fn with_activation_policy(event_loop: &mut EventLoopBuilder<UserEvent>) {
 
 pub fn toggle_modifiers() -> Modifiers {
     Modifiers::CONTROL | Modifiers::SHIFT
+}
+
+pub fn tray_icon_image() ->  ImageResult<DynamicImage> {
+    image::load_from_memory(include_bytes!("../../icons/Logo_BW.png"))
 }

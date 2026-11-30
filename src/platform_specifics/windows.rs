@@ -16,7 +16,12 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 use global_hotkey::hotkey::Modifiers;
+use image::{DynamicImage, ImageResult};
 
 pub fn toggle_modifiers() -> Modifiers {
     Modifiers::CONTROL | Modifiers::SHIFT
+}
+
+pub fn tray_icon_image() ->  ImageResult<DynamicImage> {
+    image::load_from_memory(include_bytes!("../../icons/128x128.png"))
 }

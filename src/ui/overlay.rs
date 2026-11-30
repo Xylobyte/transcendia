@@ -119,7 +119,6 @@ fn draw_box(ui: &egui::Ui, t: &OcrResult, origin: Vec2, text_color: Color32, bg_
 
 pub fn draw(ui: &mut egui::Ui, state: &mut AppState) {
     egui::CentralPanel::default()
-        .frame(egui::Frame::NONE)
         .show(ui, |ui| {
             let (text_color, bg_color, origin, show_fps) = {
                 let config = state.config.lock().unwrap();

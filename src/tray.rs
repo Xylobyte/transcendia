@@ -15,8 +15,8 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-use crate::platform_specifics::toggle_modifiers;
-use tray_icon::menu::accelerator::{Accelerator, Code, Modifiers};
+use crate::platform_specifics::{toggle_modifiers, tray_icon_image};
+use tray_icon::menu::accelerator::{Accelerator, Code};
 use tray_icon::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem};
 use tray_icon::{Icon, TrayIcon, TrayIconBuilder};
 
@@ -32,7 +32,7 @@ pub struct Tray {
 }
 
 fn load_icon() -> Option<Icon> {
-    let img = image::load_from_memory(include_bytes!("../icons/Logo_BW.png"))
+    let img = tray_icon_image()
         .ok()?
         .to_rgba8();
     let (w, h) = img.dimensions();
