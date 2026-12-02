@@ -301,7 +301,6 @@ impl App {
                 AppAction::OpenSelect => self.open_select(event_loop),
                 AppAction::FinishSelectRegion => self.finish_select_region(event_loop),
                 AppAction::ConfigChanged { monitor_changed } => self.apply_config(monitor_changed),
-                AppAction::Quit => self.quit(event_loop),
             }
         }
     }

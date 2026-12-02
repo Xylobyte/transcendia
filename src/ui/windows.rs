@@ -31,7 +31,6 @@ pub enum AppAction {
     OpenSelect,
     FinishSelectRegion,
     ConfigChanged { monitor_changed: bool },
-    Quit,
 }
 
 pub fn draw(kind: WindowKind, ui: &mut egui::Ui, state: &mut AppState) -> Vec<AppAction> {
