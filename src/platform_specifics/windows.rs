@@ -19,6 +19,7 @@ use egui_wgpu::wgpu::{Backends, Dx12SwapchainKind};
 use egui_wgpu::{WgpuConfiguration, WgpuSetup};
 use global_hotkey::hotkey::Modifiers;
 use image::{DynamicImage, ImageResult};
+use winit::dpi::{LogicalPosition, LogicalSize};
 use winit::window::{Icon, WindowAttributes};
 
 fn load_icon() -> Option<Icon> {
@@ -47,6 +48,8 @@ pub fn platform_specifics_window_attrs(attrs: WindowAttributes, _: bool) -> Wind
 pub fn set_taskbar_icon(attrs: WindowAttributes) -> WindowAttributes {
     #[cfg(target_os = "windows")]
     {
+        use winit::platform::windows::WindowAttributesExtWindows;
+
         attrs.with_taskbar_icon(load_icon())
     }
     #[cfg(not(target_os = "windows"))]
