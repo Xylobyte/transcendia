@@ -18,6 +18,8 @@
 use directories::ProjectDirs;
 use log::error;
 use std::path::{Path, PathBuf};
+use tray_icon::Icon;
+use crate::platform_specifics::tray_icon_image;
 
 pub fn config_dir() -> PathBuf {
     ProjectDirs::from("com", "xylobyte", "transcendia")

@@ -19,6 +19,27 @@ use egui_wgpu::wgpu::{Backends, Dx12SwapchainKind};
 use egui_wgpu::{WgpuConfiguration, WgpuSetup};
 use global_hotkey::hotkey::Modifiers;
 use image::{DynamicImage, ImageResult};
+use winit::platform::windows::WindowAttributesExtWindows;
+use winit::window::{Icon, WindowAttributes};
+
+fn load_icon() -> Option<Icon> {
+    let img = tray_icon_image().ok()?.to_rgba8();
+    let (w, h) = img.dimensions();
+    Icon::from_rgba(img.into_raw(), w, h).ok()
+}
+
+pub fn platform_specifics_window_attrs(attrs: WindowAttributes, _: bool) -> WindowAttributes {
+    attrs.with_skip_taskbar(true)
+}
+
+pub fn set_taskbar_icon(attrs: WindowAttributes) -> WindowAttributes {
+    #[cfg(target_os = "windows")]
+    {
+        attrs.with_taskbar_icon(load_icon())
+    }
+    #[cfg(not(target_os = "windows"))]
+    attrs
+}
 
 pub fn toggle_modifiers() -> Modifiers {
     Modifiers::CONTROL | Modifiers::SHIFT
@@ -28,7 +49,7 @@ pub fn tray_icon_image() -> ImageResult<DynamicImage> {
     image::load_from_memory(include_bytes!("../../icons/128x128.png"))
 }
 
-pub fn wgpu_config() -> WgpuConfiguration { 
+pub fn wgpu_config() -> WgpuConfiguration {
     let mut config = WgpuConfiguration::default();
 
     if let WgpuSetup::CreateNew(ref mut setup) = config.wgpu_setup {

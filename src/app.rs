@@ -103,7 +103,7 @@ impl App {
                         height: 0,
                     });
 
-                attrs = platform_specifics::macos::no_shadow_and_first_mouse(attrs, false);
+                attrs = platform_specifics::platform_specifics_window_attrs(attrs, false);
             }
             WindowKind::Config => {
                 attrs = attrs
@@ -111,6 +111,8 @@ impl App {
                     .with_content_protected(true)
                     .with_enabled_buttons(WindowButtons::CLOSE | WindowButtons::MAXIMIZE)
                     .with_inner_size(LogicalSize::new(400.0, 520.0));
+
+                attrs = platform_specifics::windows::set_taskbar_icon(attrs)
             }
             WindowKind::Select => {
                 attrs = attrs
@@ -123,7 +125,7 @@ impl App {
                         height: 0,
                     });
 
-                attrs = platform_specifics::macos::no_shadow_and_first_mouse(attrs, true);
+                attrs = platform_specifics::platform_specifics_window_attrs(attrs, false);
             }
         }
 

@@ -66,7 +66,7 @@ pub fn request_screen_record_permissions() {
     }
 }
 
-pub fn no_shadow_and_first_mouse(attrs: WindowAttributes, first_mouse: bool) -> WindowAttributes {
+pub fn platform_specifics_window_attrs(attrs: WindowAttributes, first_mouse: bool) -> WindowAttributes {
     #[cfg(target_os = "macos")]
     {
         use winit::platform::macos::WindowAttributesExtMacOS;
