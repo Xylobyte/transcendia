@@ -32,7 +32,7 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 use winit::application::ApplicationHandler;
-use winit::dpi::{LogicalPosition, LogicalSize};
+use winit::dpi::LogicalSize;
 use winit::event::WindowEvent;
 use winit::event_loop::{ActiveEventLoop, ControlFlow, EventLoopProxy};
 use winit::window::{WindowAttributes, WindowButtons, WindowId, WindowLevel};
@@ -97,11 +97,8 @@ impl App {
                     .with_transparent(true)
                     .with_decorations(false)
                     .with_content_protected(true)
-                    .with_position(LogicalPosition { x: 10, y: 10 })
-                    .with_inner_size(LogicalSize {
-                        width: 0,
-                        height: 0,
-                    });
+                    .with_position(monitor_rect.0)
+                    .with_inner_size(monitor_rect.1);
 
                 attrs = platform_specifics::platform_specifics_window_attrs(attrs, false);
             }
@@ -119,11 +116,8 @@ impl App {
                     .with_title("Transcendia - Select a region")
                     .with_transparent(true)
                     .with_decorations(false)
-                    .with_position(LogicalPosition { x: 10, y: 10 })
-                    .with_inner_size(LogicalSize {
-                        width: 0,
-                        height: 0,
-                    });
+                    .with_position(monitor_rect.0)
+                    .with_inner_size(monitor_rect.1);
 
                 attrs = platform_specifics::platform_specifics_window_attrs(attrs, false);
             }
@@ -146,7 +140,7 @@ impl App {
         }
 
         let transparent = kind != WindowKind::Config;
-        if transparent {
+        if transparent && cfg!(target_os = "windows") {
             window.set_outer_position(monitor_rect.0);
             let _ = window.request_inner_size(monitor_rect.1);
         }

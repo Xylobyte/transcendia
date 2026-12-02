@@ -32,7 +32,13 @@ pub fn platform_specifics_window_attrs(attrs: WindowAttributes, _: bool) -> Wind
     {
         use winit::platform::windows::WindowAttributesExtWindows;
 
-        attrs.with_skip_taskbar(true)
+        attrs
+            .with_skip_taskbar(true)
+            .with_position(LogicalPosition { x: 10, y: 10 })
+            .with_inner_size(LogicalSize {
+                width: 0,
+                height: 0,
+            })
     }
     #[cfg(not(target_os = "windows"))]
     attrs
