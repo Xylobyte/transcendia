@@ -19,13 +19,17 @@ use crate::models::CTRANSLATE_TOK;
 use crate::runtime::ocr::OcrResult;
 use ct2rs::{ComputeType, Config, TranslationOptions};
 use ct2rs_sys::Translator;
+use icu_segmenter::options::SentenceBreakInvariantOptions;
+use icu_segmenter::{SentenceSegmenter, SentenceSegmenterBorrowed};
 use log::debug;
+use moka::sync::Cache;
 use std::collections::HashMap;
 use std::path::Path;
 use tokenizers::Tokenizer;
 
 pub struct TranscendiaTranslations {
-    translations_history: HashMap<String, String>,
+    sentence_segmenter: SentenceSegmenterBorrowed<'static>,
+    translations_history: Cache<String, String>,
     tokenizer: Tokenizer,
     translator: Translator,
     pub source_lang: String,
@@ -38,7 +42,11 @@ impl TranscendiaTranslations {
         let model = models_dir.to_path_buf();
 
         Self {
-            translations_history: HashMap::new(),
+            sentence_segmenter: SentenceSegmenter::new(SentenceBreakInvariantOptions::default()),
+            translations_history: Cache::builder()
+                .weigher(|_, v: &String| v.len().try_into().unwrap_or(u32::MAX))
+                .max_capacity(100 * 1024 * 1024) // Max 100MiB of cache
+                .build(),
             tokenizer: Tokenizer::from_file(tok).unwrap(),
             translator: Translator::new(
                 model,
@@ -60,15 +68,36 @@ impl TranscendiaTranslations {
             return Vec::new();
         }
 
+        let mut corresponding_indices =
+            HashMap::<usize /* Source index */, Vec<usize> /* Result indices */>::new();
+
         let mut encodings = Vec::with_capacity(texts_len);
-        for text in &texts {
-            let Ok(encoding) = self.tokenizer.encode(text.text.as_str(), false) else {
-                return Vec::new();
-            };
-            encodings.push(encoding);
+        for (i, text) in texts.iter_mut().enumerate() {
+            if let Some(translated) = self.translations_history.get(text.text.as_str()) {
+                text.text = translated;
+                continue;
+            }
+
+            let boundaries: Vec<usize> = self
+                .sentence_segmenter
+                .segment_str(text.text.as_str())
+                .collect();
+
+            let mut indices = Vec::new();
+            for w in boundaries.windows(2) {
+                let segment = &text.text[w[0]..w[1]];
+                if !segment.trim().is_empty() {
+                    let Ok(encoding) = self.tokenizer.encode(segment, false) else {
+                        return Vec::new();
+                    };
+                    encodings.push(encoding);
+                    indices.push(encodings.len() - 1);
+                }
+            }
+            corresponding_indices.insert(i, indices);
         }
 
-        let mut batch_tokens = Vec::with_capacity(texts_len);
+        let mut batch_tokens = Vec::with_capacity(encodings.len());
         for encoding in &encodings {
             let mut tokens = Vec::with_capacity(encoding.get_tokens().len() + 2);
             tokens.push(self.source_lang.as_str());
@@ -77,40 +106,57 @@ impl TranscendiaTranslations {
             batch_tokens.push(tokens);
         }
 
-        let target_prefix = vec![vec![self.target_lang.as_str()]; texts_len];
+        let target_prefix = vec![vec![self.target_lang.as_str()]; encodings.len()];
 
-        let Ok(results) = self.translator.translate_batch_with_target_prefix(
-            &batch_tokens,
-            &target_prefix,
-            &TranslationOptions {
-                beam_size: 1,
-                repetition_penalty: 1.1,
-                no_repeat_ngram_size: 3,
-                max_decoding_length: 128,
-                ..Default::default()
-            },
-            None,
-        ) else {
-            return Vec::new();
+        let results = if !batch_tokens.is_empty() {
+            self.translator
+                .translate_batch_with_target_prefix(
+                    &batch_tokens,
+                    &target_prefix,
+                    &TranslationOptions {
+                        beam_size: 1,
+                        repetition_penalty: 1.1,
+                        no_repeat_ngram_size: 3,
+                        max_decoding_length: 128,
+                        ..Default::default()
+                    },
+                    None,
+                )
+                .unwrap_or_default()
+        } else {
+            Vec::new()
         };
 
-        for (i, result) in results.iter().enumerate() {
-            let Some(tokens) = result.output() else {
+        for (i, text) in texts.iter_mut().enumerate() {
+            let Some(indices) = corresponding_indices.get(&i) else {
                 continue;
             };
 
-            let ids: Vec<u32> = tokens
-                .iter()
-                .filter(|t| *t != &self.target_lang)
-                .filter_map(|t| self.tokenizer.token_to_id(t))
-                .collect();
+            let mut string_b = String::new();
+            for index in indices {
+                let Some(tokens) = results.get(*index).and_then(|t| t.output()) else {
+                    continue;
+                };
 
-            match self.tokenizer.decode(&ids, true) {
-                Ok(decoded) => {
-                    texts[i].text = decoded;
+                let ids: Vec<u32> = tokens
+                    .iter()
+                    .filter(|t| *t != &self.target_lang)
+                    .filter_map(|t| self.tokenizer.token_to_id(t))
+                    .collect();
+
+                match self.tokenizer.decode(&ids, true) {
+                    Ok(decoded) => {
+                        string_b.push_str(&decoded);
+                        string_b.push(' ');
+                    }
+                    Err(e) => debug!("Decode error: {}", e),
                 }
-                Err(e) => debug!("Decode error: {}", e),
             }
+
+            let string_b = string_b.trim();
+            self.translations_history
+                .insert(text.text.clone(), string_b.to_string());
+            text.text = string_b.into();
         }
 
         texts

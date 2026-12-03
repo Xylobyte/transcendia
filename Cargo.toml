@@ -27,6 +27,8 @@ regex = "1.13"
 ct2rs-sys = "0.11"
 tokenizers = "0.23"
 open = "5.4"
+moka = { version = "0.12.15", features = ["sync", "atomic64"], default-features = false }
+icu_segmenter = "2.4"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 ct2rs = { version = "0.11", package = "ct2rs-platform" }
