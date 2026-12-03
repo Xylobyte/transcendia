@@ -64,14 +64,17 @@ impl TranscendiaTranslations {
 
     pub fn translate(&mut self, mut texts: Vec<OcrResult>) -> Vec<OcrResult> {
         let texts_len = texts.len();
+
         if texts_len == 0 {
             return Vec::new();
         }
 
-        let mut corresponding_indices =
-            HashMap::<usize /* Source index */, Vec<usize> /* Result indices */>::new();
+        // Source index -> (Translation result index, original separator)
+        let mut corresponding_indices: HashMap<usize, Vec<(usize, String)>> = HashMap::new();
 
         let mut encodings = Vec::with_capacity(texts_len);
+
+        // Split OCR results into sentences and encode them.
         for (i, text) in texts.iter_mut().enumerate() {
             if let Some(translated) = self.translations_history.get(text.text.as_str()) {
                 text.text = translated;
@@ -84,30 +87,46 @@ impl TranscendiaTranslations {
                 .collect();
 
             let mut indices = Vec::new();
+
             for w in boundaries.windows(2) {
                 let segment = &text.text[w[0]..w[1]];
-                if !segment.trim().is_empty() {
-                    let Ok(encoding) = self.tokenizer.encode(segment, false) else {
-                        return Vec::new();
-                    };
-                    encodings.push(encoding);
-                    indices.push(encodings.len() - 1);
+
+                let content_len = segment.trim_end_matches(char::is_whitespace).len();
+
+                let (sentence, separator) = segment.split_at(content_len);
+
+                if sentence.trim().is_empty() {
+                    continue;
                 }
+
+                let Ok(encoding) = self.tokenizer.encode(sentence, false) else {
+                    return Vec::new();
+                };
+
+                encodings.push(encoding);
+
+                indices.push((encodings.len() - 1, separator.to_string()));
             }
+
             corresponding_indices.insert(i, indices);
         }
 
+        // Build translation batch.
         let mut batch_tokens = Vec::with_capacity(encodings.len());
+
         for encoding in &encodings {
             let mut tokens = Vec::with_capacity(encoding.get_tokens().len() + 2);
+
             tokens.push(self.source_lang.as_str());
             tokens.extend(encoding.get_tokens().iter().map(String::as_str));
             tokens.push("</s>");
+
             batch_tokens.push(tokens);
         }
 
         let target_prefix = vec![vec![self.target_lang.as_str()]; encodings.len()];
 
+        // Translate all sentences in a single batch.
         let results = if !batch_tokens.is_empty() {
             self.translator
                 .translate_batch_with_target_prefix(
@@ -127,13 +146,15 @@ impl TranscendiaTranslations {
             Vec::new()
         };
 
+        // Reconstruct original OCR results.
         for (i, text) in texts.iter_mut().enumerate() {
             let Some(indices) = corresponding_indices.get(&i) else {
                 continue;
             };
 
             let mut string_b = String::new();
-            for index in indices {
+
+            for (index, separator) in indices {
                 let Some(tokens) = results.get(*index).and_then(|t| t.output()) else {
                     continue;
                 };
@@ -147,15 +168,17 @@ impl TranscendiaTranslations {
                 match self.tokenizer.decode(&ids, true) {
                     Ok(decoded) => {
                         string_b.push_str(&decoded);
-                        string_b.push(' ');
+                        string_b.push_str(separator);
                     }
                     Err(e) => debug!("Decode error: {}", e),
                 }
             }
 
-            let string_b = string_b.trim();
+            let string_b = string_b.trim_end();
+
             self.translations_history
                 .insert(text.text.clone(), string_b.to_string());
+
             text.text = string_b.into();
         }
 
