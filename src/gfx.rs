@@ -15,13 +15,14 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+use crate::platform_specifics::wgpu_config;
+use crate::ui::fonts::setup_fonts;
 use egui::ViewportId;
 use egui_wgpu::{RendererOptions, WgpuConfiguration};
 use std::num::NonZeroU32;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use winit::window::Window;
-use crate::platform_specifics::wgpu_config;
 
 /// Field order matters: the painter (surface) must drop before the window.
 pub struct Gfx {
@@ -33,9 +34,13 @@ pub struct Gfx {
 }
 
 impl Gfx {
-    pub fn new(window: Window, transparent: bool) -> Self {
+    pub fn new(window: Window, transparent: bool, use_cjk_font: bool) -> Self {
         let window = Arc::new(window);
         let ctx = egui::Context::default();
+
+        if use_cjk_font {
+            setup_fonts(&ctx);
+        }
 
         if transparent {
             ctx.all_styles_mut(|s| s.visuals.panel_fill = egui::Color32::TRANSPARENT);

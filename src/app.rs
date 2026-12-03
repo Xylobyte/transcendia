@@ -145,7 +145,7 @@ impl App {
             let _ = window.request_inner_size(monitor_rect.1);
         }
 
-        let gfx = Gfx::new(window, transparent);
+        let gfx = Gfx::new(window, transparent, kind == WindowKind::Overlay);
         gfx.window.set_visible(true);
         if kind != WindowKind::Overlay {
             gfx.window.focus_window();

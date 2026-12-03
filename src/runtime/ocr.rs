@@ -95,7 +95,7 @@ impl TranscendiaOcr {
         scale_factor: f32,
         source_lang: &str,
     ) -> Vec<OcrResult> {
-        let source_is_cjk = Self::is_cjk_lang(source_lang);
+        let source_is_cjk = is_cjk_lang(source_lang);
 
         texts
             .into_iter()
@@ -251,12 +251,6 @@ impl TranscendiaOcr {
         }
     }
 
-    fn is_cjk_lang(lang: &str) -> bool {
-        ["_Hans", "_Hant", "_Jpan", "_Hang"]
-            .iter()
-            .any(|s| lang.ends_with(s))
-    }
-
     fn is_cjk(c: char) -> bool {
         matches!(c as u32,
             0x3040..=0x30FF   // hiragana + katakana
@@ -267,4 +261,10 @@ impl TranscendiaOcr {
             | 0xAC00..=0xD7AF // hangul
         )
     }
+}
+
+pub fn is_cjk_lang(lang: &str) -> bool {
+    ["_Hans", "_Hant", "_Jpan", "_Hang"]
+        .iter()
+        .any(|s| lang.ends_with(s))
 }

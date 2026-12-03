@@ -37,7 +37,8 @@ pub struct TranscendiaConfig {
     pub monitor: u32,
     pub text_color: String,
     pub text_shadow_color: String,
-    pub lang: String,
+    pub source_lang: String,
+    pub target_lang: String,
     pub show_fps: bool,
     pub resolution_multiplier: f32,
 }
@@ -49,7 +50,8 @@ impl Default for TranscendiaConfig {
             monitor: 0,
             text_color: "#FFFFFF".to_string(),
             text_shadow_color: "#000000".to_string(),
-            lang: "en".to_string(),
+            source_lang: "eng_Latn".to_string(),
+            target_lang: "fra_Latn".to_string(),
             show_fps: false,
             resolution_multiplier: 1.0,
         }

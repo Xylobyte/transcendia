@@ -184,4 +184,8 @@ impl TranscendiaTranslations {
 
         texts
     }
+
+    pub fn clear_cache(&mut self) {
+        self.translations_history.invalidate_all();
+    }
 }

@@ -124,15 +124,34 @@ pub fn draw(ui: &mut egui::Ui, state: &mut AppState) -> Vec<AppAction> {
             egui::ScrollArea::vertical().show(ui, |ui| {
                 ui.spacing_mut().item_spacing.y = 10.0;
 
-                row(ui, "Target language", |ui| {
-                    egui::ComboBox::from_id_salt("lang")
-                        .selected_text(label_for(&config.lang))
+                row(ui, "Source language", |ui| {
+                    egui::ComboBox::from_id_salt("source_lang")
+                        .selected_text(label_for(&config.source_lang))
                         .show_ui(ui, |ui| {
                             for (value, label) in LANGUAGES {
-                                if ui.selectable_label(config.lang == *value, *label).clicked()
-                                    && config.lang != *value
+                                if ui
+                                    .selectable_label(config.source_lang == *value, *label)
+                                    .clicked()
+                                    && config.source_lang != *value
                                 {
-                                    config.lang = value.to_string();
+                                    config.source_lang = value.to_string();
+                                    apply(&mut actions, false);
+                                }
+                            }
+                        });
+                });
+
+                row(ui, "Target language", |ui| {
+                    egui::ComboBox::from_id_salt("target_lang")
+                        .selected_text(label_for(&config.target_lang))
+                        .show_ui(ui, |ui| {
+                            for (value, label) in LANGUAGES {
+                                if ui
+                                    .selectable_label(config.target_lang == *value, *label)
+                                    .clicked()
+                                    && config.target_lang != *value
+                                {
+                                    config.target_lang = value.to_string();
                                     apply(&mut actions, false);
                                 }
                             }
