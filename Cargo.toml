@@ -67,5 +67,11 @@ homepage = "https://github.com/Xylobyte/transcendia"
 info-plist-path = "Info.plist"
 background-app = true
 
+[package.metadata.packager.dmg]
+background = "assets/images/installer-bg.png"
+
 [package.metadata.packager.nsis]
 appdata-paths = ["$APPDATA/xylobyte/transcendia"]
+header-image = "assets/images/header.bmp"
+installer-icon = "icons/icon.ico"
+sidebar-image = "assets/images/sidebar.bmp"
