@@ -24,7 +24,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 use winit::window::Window;
 
-/// Field order matters: the painter (surface) must drop before the window.
+/// Field order matters: the painter must drop before the window.
 pub struct Gfx {
     pub painter: egui_wgpu::winit::Painter,
     pub state: egui_winit::State,
