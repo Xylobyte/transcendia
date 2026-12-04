@@ -8,11 +8,11 @@ license = "AGPL-3.0"
 
 [dependencies]
 winit = "0.30"
-egui = { version = "0.37", features = ["default_fonts"] }
-egui-winit = "0.37"
-egui-wgpu = { version = "0.37", features = ["winit"] }
-tray-icon = "0.27"
-global-hotkey = "0.10"
+egui = { version = "0.38", features = ["default_fonts"] }
+egui-winit = "0.38"
+egui-wgpu = { version = "0.38", features = ["winit"] }
+tray-icon = "0.28"
+global-hotkey = "0.11"
 directories = "6.0"
 single-instance = "0.3"
 pollster = "1.0"
