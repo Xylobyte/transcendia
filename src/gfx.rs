@@ -18,7 +18,7 @@
 use crate::platform_specifics::wgpu_config;
 use crate::ui::fonts::setup_fonts;
 use egui::ViewportId;
-use egui_wgpu::{RendererOptions, WgpuConfiguration};
+use egui_wgpu::RendererOptions;
 use std::num::NonZeroU32;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
