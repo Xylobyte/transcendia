@@ -16,6 +16,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 mod app;
 mod config;
 mod errors;
@@ -29,7 +31,9 @@ mod platform_specifics;
 mod runtime;
 mod tray;
 mod ui;
+pub mod updates;
 
+use crate::updates::check_for_updates;
 use app::App;
 use events::UserEvent;
 use global_hotkey::GlobalHotKeyEvent;
@@ -58,10 +62,16 @@ fn main() {
     MenuEvent::set_event_handler(Some(Arc::new(move |e| {
         let _ = p.send_event(UserEvent::Menu(e));
     })));
+
     let p = proxy.clone();
     GlobalHotKeyEvent::set_event_handler(Some(move |e| {
         let _ = p.send_event(UserEvent::Hotkey(e));
     }));
+
+    let p = proxy.clone();
+    check_for_updates(move |version| {
+        let _ = p.send_event(UserEvent::NewVersion(version));
+    });
 
     let mut app = App::new(proxy);
     if let Err(e) = event_loop.run_app(&mut app) {

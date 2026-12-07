@@ -278,8 +278,12 @@ impl App {
         event_loop.exit();
     }
 
-    fn open_github(&self) {
-        if let Err(_) = open::that("https://github.com/Xylobyte/transcendia") {
+    fn open_github(&self, release: bool) {
+        if let Err(_) = open::that(if release {
+            "https://github.com/Xylobyte/transcendia/releases"
+        } else {
+            "https://github.com/Xylobyte/transcendia"
+        }) {
             error!("Cannot open GitHub page");
         }
     }
@@ -319,7 +323,8 @@ impl ApplicationHandler<UserEvent> for App {
             UserEvent::Menu(e) => match e.id.as_ref() {
                 tray::ID_CONFIG => self.open_config(event_loop),
                 tray::ID_SHOW_OVERLAY => self.toggle_overlay(event_loop),
-                tray::ID_OPEN_GITHUB => self.open_github(),
+                tray::ID_OPEN_GITHUB => self.open_github(false),
+                tray::ID_NEW_VERSION => self.open_github(true),
                 tray::ID_QUIT => self.quit(event_loop),
                 other => debug!("Menu item {other:?} not handled"),
             },
@@ -345,6 +350,11 @@ impl ApplicationHandler<UserEvent> for App {
                 self.state.last_update = now;
                 self.state.texts = texts;
                 self.request_redraw(WindowKind::Overlay);
+            }
+            UserEvent::NewVersion(version) => {
+                if let Some(t) = &self.tray {
+                    t.set_new_version(version);
+                }
             }
         }
     }

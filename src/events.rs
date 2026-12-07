@@ -24,4 +24,5 @@ pub enum UserEvent {
     Menu(MenuEvent),
     Hotkey(GlobalHotKeyEvent),
     NewTexts(Vec<OcrResult>),
+    NewVersion(String),
 }

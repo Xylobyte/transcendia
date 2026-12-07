@@ -16,6 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 use crate::platform_specifics::{toggle_modifiers, tray_icon_image};
+use std::fmt::Display;
 use tray_icon::menu::accelerator::{Accelerator, Code};
 use tray_icon::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem};
 use tray_icon::{Icon, TrayIcon, TrayIconBuilder};
@@ -24,17 +25,17 @@ pub const ID_CONFIG: &str = "config";
 pub const ID_SHOW_OVERLAY: &str = "show_overlay";
 pub const ID_OPEN_GITHUB: &str = "open_github";
 pub const ID_QUIT: &str = "quit";
+pub const ID_NEW_VERSION: &str = "new_version";
 
 pub struct Tray {
     _icon: TrayIcon,
-    config_item: MenuItem,
+    config: MenuItem,
     show_overlay: CheckMenuItem,
+    new_version: MenuItem,
 }
 
 fn load_icon() -> Option<Icon> {
-    let img = tray_icon_image()
-        .ok()?
-        .to_rgba8();
+    let img = tray_icon_image().ok()?.to_rgba8();
     let (w, h) = img.dimensions();
     Icon::from_rgba(img.into_raw(), w, h).ok()
 }
@@ -55,12 +56,14 @@ impl Tray {
             true,
             Some(Accelerator::new(toggle_modifiers(), Code::KeyT)),
         );
+        let new_version = MenuItem::with_id(ID_NEW_VERSION, "The app is up-to-date", false, None);
         let open_github = MenuItem::with_id(ID_OPEN_GITHUB, "View project on GitHub", true, None);
         let quit = MenuItem::with_id(ID_QUIT, "Quit Transcendia", true, None);
 
         let menu = Menu::new();
         menu.append_items(&[
             &info,
+            &new_version,
             &PredefinedMenuItem::separator(),
             &config_item,
             &show_overlay,
@@ -83,16 +86,23 @@ impl Tray {
 
         Ok(Self {
             _icon: icon,
-            config_item,
+            config: config_item,
             show_overlay,
+            new_version,
         })
     }
 
     pub fn set_config_enabled(&self, enabled: bool) {
-        self.config_item.set_enabled(enabled);
+        self.config.set_enabled(enabled);
     }
 
     pub fn set_overlay_checked(&self, checked: bool) {
         self.show_overlay.set_checked(checked);
+    }
+
+    pub fn set_new_version(&self, version: impl Display) {
+        self.new_version.set_enabled(true);
+        self.new_version
+            .set_text(&format!("New version available: {}", version));
     }
 }
