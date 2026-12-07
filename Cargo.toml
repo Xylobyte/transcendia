@@ -40,6 +40,9 @@ objc2-core-graphics = { version = "0.3", default-features = false, features = ["
 [target.'cfg(target_os = "windows")'.dependencies]
 ct2rs = { version = "0.11" }
 
+[build-dependencies]
+windows_exe_info = { version = "0.5", features = ["build_cfg"] }
+
 [profile.dev]
 incremental = true
 panic = "unwind"
