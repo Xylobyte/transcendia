@@ -15,6 +15,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Performance optimizations
 - Additional language support
 
+## [1.0.0-beta.2] - 2026-12-XX
+
+### Added
+
+- CJK character support
+- Redesigned application UI
+- Automatic application update checks
+- Windows support
+- Full-screen translation with floating labels over each detected text region
+- Automatic text resizing to better match the original text size
+
+### Changed
+
+- Replaced Tauri with egui for the UI
+- Switched to local translation using CTranslate2
+- Upgraded OCR to the latest version of PaddleOCR
+- Source and target languages must now both be specified
+
+### Fixed
+
+- Improved handling of paragraphs and line breaks
+- Updated README
+- Improved translation performance
+
+### Removed
+
+- Text alignment options
+- Google Translate API integration
+- Configurable capture interval
+
 ## [1.0.0-beta.1] - 2024-08-29
 
 ### Added
@@ -45,5 +75,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Usage instructions
 
 [Unreleased]: https://github.com/Xylobyte/transcendia/compare/v1.0.0-beta.1...HEAD
-
+[1.0.0-beta.2]: https://github.com/Xylobyte/transcendia/releases/tag/v1.0.0-beta.2
 [1.0.0-beta.1]: https://github.com/Xylobyte/transcendia/releases/tag/v1.0.0-beta.1

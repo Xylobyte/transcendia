@@ -1,0 +1,82 @@
+[package]
+name = "transcendia"
+version = "1.0.0-beta.2"
+description = "An app to translate in realtime a section of your screen"
+authors = ["you"]
+edition = "2021"
+license = "AGPL-3.0"
+
+[dependencies]
+winit = "0.30"
+egui = { version = "0.38", features = ["default_fonts"] }
+egui-winit = "0.38"
+egui-wgpu = { version = "0.38", features = ["winit"] }
+tray-icon = "0.28"
+global-hotkey = "0.11"
+directories = "6.0"
+single-instance = "0.3"
+pollster = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+xcap = "0.9"
+image = { version = "0.25", default-features = false, features = ["png"] }
+env_logger = "0.11"
+log = "0.4"
+ocr-rs = { version = "2.4", features = ["build-mnn-from-source"] }
+regex = "1.13"
+ct2rs-sys = "0.11"
+tokenizers = "0.23"
+open = "5.4"
+moka = { version = "0.12.15", features = ["sync", "atomic64"], default-features = false }
+icu_segmenter = "2.4"
+semver = "1.0"
+reqwest = { version = "0.13", features = ["blocking", "json"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+ct2rs = { version = "0.11", package = "ct2rs-platform" }
+raw-window-handle = "0.6"
+objc2 = { version = "0.6", default-features = false }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["NSWindow", "NSView", "NSResponder", "NSGraphics"] }
+objc2-core-graphics = { version = "0.3", default-features = false, features = ["CGWindow"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+ct2rs = { version = "0.11", features = ["dnnl", "openmp-runtime-comp"], default-features = false }
+
+[build-dependencies]
+windows_exe_info = { version = "0.5", features = ["build_cfg"] }
+
+[profile.dev]
+incremental = true
+panic = "unwind"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+[package.metadata.packager]
+product-name = "Transcendia"
+description = "An app to translate your screen in realtime"
+identifier = "com.xylobyte.transcendia"
+icons = ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns"]
+resources = [{ src = "models", target = "models" }]
+out-dir = "dist"
+category = "Utility"
+copyright = "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007"
+licenseFile = "LICENSE.txt"
+homepage = "https://github.com/Xylobyte/transcendia"
+
+[package.metadata.packager.macos]
+info-plist-path = "Info.plist"
+background-app = true
+
+[package.metadata.packager.dmg]
+background = "assets/images/installer-bg.png"
+
+[package.metadata.packager.nsis]
+appdata-paths = ["$APPDATA/xylobyte/transcendia"]
+header-image = "assets/images/header.bmp"
+installer-icon = "icons/icon.ico"
+sidebar-image = "assets/images/sidebar.bmp"

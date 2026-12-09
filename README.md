@@ -1,127 +1,146 @@
-[![GitHub last commit](https://img.shields.io/github/last-commit/Xylobyte/transcendia)](https://github.com/Xylobyte/transcendia/commits/main)
-[![GitHub Issues](https://img.shields.io/github/issues/Xylobyte/transcendia)](https://github.com/Xylobyte/transcendia/issues)
-[![GitHub License](https://img.shields.io/github/license/Xylobyte/transcendia)](LICENSE.txt)
-[![GitHub Release](https://img.shields.io/github/v/release/Xylobyte/transcendia?include_prereleases)](https://github.com/Xylobyte/transcendia/releases)
+<h1 align="center">
+   <br>
+      <a href="/icons/icon.png"><img src="/icons/128x128@2x.png" alt="Transcendia logo" width="200"></a>
+   <br>
+      Transcendia
+   <br>
+</h1>
 
-# Transcendia
+<div align="center">
+   <a href="https://github.com/Xylobyte/transcendia/commits/main">
+      <img src="https://img.shields.io/github/last-commit/Xylobyte/transcendia/dev">
+   </a>
+   <a href="https://github.com/Xylobyte/transcendia/issues">
+      <img src="https://img.shields.io/github/issues/Xylobyte/transcendia">
+   </a>
+   <a href="LICENSE.txt">
+      <img src="https://img.shields.io/github/license/Xylobyte/transcendia">
+   </a>
+   <a href="https://github.com/Xylobyte/transcendia/releases">
+      <img src="https://img.shields.io/github/v/release/Xylobyte/transcendia?include_prereleases">
+   </a>
+   <img src="https://img.shields.io/badge/code-human--written-2ea44f">
+</div>
 
-> **Real-time Screen Translation for Games, Videos, and More**
+<div>&nbsp;</div>
+
+> Real-time screen translation for **games**, **videos**, **subtitles**, **and more**
+
+![Transcendia Demo](/screenshots/overlay_image.png)
 
 Transcendia is a lightweight, privacy-focused desktop application that provides instant translation of any text visible
-on your screen. Simply select a region, and watch as translations appear in real-time through an always-on-top overlay
-window.
-
-**Perfect for:**
-
-- Gaming
-- Streaming and video content
-- Language learning
-- Accessibility support
-
-![Transcendia Demo](/screenshots/opus-translated-in-french.jpeg)
+on your screen. Simply open the app, and watch translations appear in real-time through an always-on-top overlay.
 
 ## Features
 
 ### Core Functionality
 
-- **Real-time OCR Translation**: Automatically detects and translates text from any screen region
+- **Real-time OCR Translation**: Automatically detects and translates text from any screen
 - **Multi-Monitor Support**: Works seamlessly across multiple monitors
 - **Customizable Capture Regions**: Select any rectangular area of your screen to monitor
-- **Configurable Intervals**: Set capture frequency from 1-60 seconds
+- **Local translation**: Even the translation is done locally, without sending any data to the internet
 
 ### Customization Options
 
-- **Text Styling**: Customize font size, color, and alignment (9 position options)
-- **Background Effects**: Optional blur background with customizable colors
-- **Multi-Language Support**: Translate to 17+ languages including major European languages
-- **Always visible overlay**: translated text appears as a floating overlay window and clicks can pass through it
+- **Text Styling**: Customize font and background color
+- **Multi-Language Support**: Translate to 37 languages including major European and Asian languages
+- **Always visible overlay**: translated text appears as a floating overlay and clicks can pass through it
 
 ### Performance
 
 - **Optimized OCR Engine**: Uses ONNX Runtime for fast and accurate text recognition
 - **Minimal Resource Usage**: Efficient background processing
-- **Smart Text Detection**: Only processes changed text to reduce API calls
+- **Smart Text Detection**: Only processes changed text
+- **CPU only**: Your GPU is fully free for your games
 
-The app typically uses ~80 MB of RAM and up to ~80% of a single CPU core, so it runs smoothly even while gaming.
+The app typically uses ~1GB of RAM and up to ~40% of your CPU, so it runs smoothly even while gaming.
 
 I'm working on even more optimizations and functionalities for the next releases!
 
 ## Installation
 
-### macOS (Available Now)
+### macOS
 
-**Option 1: Download Pre-built Binary**
+**Download Pre-built Binary**
 
 1. Visit the [Releases](https://github.com/Xylobyte/transcendia/releases) page
-2. Download `Transcendia_1.0.0-beta.1_aarch64.dmg`
+2. Download `transcendia_1.0.0-beta.2_aarch64.dmg`
 3. Open the DMG file and drag Transcendia to your Applications folder
 4. Launch from Applications (you may need to allow the app in System Preferences > Security & Privacy)
 
 **System Requirements:**
 
-- Apple Silicon (M1/M2/M3/M4) with macOS 10.13 or above
-- ~30MB free disk space
+- Apple Silicon (M-Chip) with macOS 10.13 or newer
+- ~1GB free disk space
 
-### Windows & Linux
+### Windows (First version, it might be buggy)
 
-**Coming Soon!** Windows and Linux versions are almost ready and will be available in an upcoming release.
+**Download Pre-built Binary**
+
+1. Visit the [Releases](https://github.com/Xylobyte/transcendia/releases) page
+2. Download `transcendia_1.0.0-beta.2_x64-setup.exe`
+3. Open the installer and follow the prompts
+
+**System Requirements:**
+
+- Windows 10 or newer with X64 architecture
+- ~1GB free disk space
 
 ## Building from Source
 
 ### Prerequisites
 
-- **Rust** (latest stable) - [Install Rust](https://rustup.rs/)
-- **Node.js** (v18 or higher) - [Install Node.js](https://nodejs.org/)
-- **npm**, **pnpm** or **yarn**
+- **Devbox** - [Install Devbox](https://www.jetify.com/docs/docs/devbox/installing-devbox)
 
 ### Build Steps
 
 1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Xylobyte/transcendia.git
-   cd transcendia
-   ```
+    ```bash
+    git clone https://github.com/Xylobyte/transcendia.git
+    cd transcendia
+    ```
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+2. **Start the shell**
+    ```bash
+    devbox shell
+    ```
 
-3. **Development mode**
-   ```bash
-   npm run tauri dev
-   ```
+3. **Run for development**
+    ```bash
+    cargo run
+    ```
 
-4. **Build for production**
-   ```bash
-   npm run tauri build
-   ```
+3. **Build a bundle** (`.app` and `.dmg`)
+    ```bash
+    cargo packager --release
+    ```
 
-The built application will be available in `src-tauri/target/release/bundle/`.
+The built application will be available in `dist/`.
 
 ## Configuration Options
 
-| Setting              | Description                         | Options                                             |
-|----------------------|-------------------------------------|-----------------------------------------------------|
-| **Target Language**  | Language to translate text into     | 17+ languages (primarily Latin alphabet)            |
-| **Monitor**          | Which monitor to capture from       | All available monitors                              |
-| **Screen Region**    | Area of screen to monitor           | Custom rectangular selection                        |
-| **Text Color**       | Color of translated text            | RGB color picker                                    |
-| **Text Size**        | Font size of overlay text           | 1-250 pixels                                        |
-| **Text Align**       | Position of text in overlay         | 9 positions (Top/Center/Bottom + Left/Center/Right) |
-| **Background Blur**  | Blur effect behind text             | On/Off (requires restart)                           |
-| **Background Color** | Color of text background            | RGB color picker with transparency                  |
-| **Capture Interval** | How often to check for text changes | 1-60 seconds                                        |
+| Setting                                | Description                                            | Options                                           |
+|----------------------------------------|--------------------------------------------------------|---------------------------------------------------|
+| **Source Language**                    | Language to translate from                             | 37 languages (European and Asian)                 |
+| **Target Language**                    | Language to translate text into                        | 37 languages (European and Asian)                 |
+| **Monitor**                            | Which monitor to capture from                          | All available monitors                            |
+| **Translate the entire screen**        | Translate the entire screen or only a region           | Optional custom rectangular selection if disabled |
+| **Text Color**                         | Color of translated text                               | RGBA color picker                                 |
+| **Text background color**              | Color of text background                               | RGBA color picker                                 |
+| **Show translations per second (tps)** | Display the number of translations per second          | Check box                                         |
+| **Resolution multiplier**              | Scale up or down the captured region before processing | A value between 0.2 and 2.0 (default: 1.0)        |
 
 ## Privacy & Security
 
-- **Secure Translation**: Uses Google Translate API with secure HTTPS connections
-- **Screen Permissions**: Only captures the specific region you select
+- **Secure Translation**: Uses fully local translation model
+- **Screen Permissions**: Only captures the specific region or screen you select
 - **Local OCR**: Text recognition is performed locally using optimized AI models
 - **No Data Storage**: No screenshots or text content is permanently stored
 - **Open Source**: Full source code available here 😄
 
 ## Contributing
+
+Please read the [CONTRIBUTING.md](CONTRIBUTING.md) before the [Getting Started](#getting-started).
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
@@ -135,11 +154,9 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 **Areas where I need help:**
 
-- Icon design (current placeholder needs improvement)
-- Windows and Linux platform testing
+- Windows platform testing (I don't have a Windows machine to test on)
 - Translation accuracy improvements
 - Performance optimizations
-- Documentation improvements
 
 ## Changelog
 
@@ -153,5 +170,5 @@ details.
 ---
 
 **Made
-using [Rust](https://github.com/rust-lang/rust), [Tauri](https://github.com/tauri-apps/tauri), [Ocrs](https://github.com/robertknight/ocrs)
-and [Vue.js](https://github.com/vuejs)**
+using [Rust](https://github.com/rust-lang/rust), [egui](https://github.com/emilk/egui), [PaddleOCR](https://github.com/zibo-chen/rust-paddle-ocr)
+and [CTranslate2](https://github.com/jkawamoto/ctranslate2-rs)**
