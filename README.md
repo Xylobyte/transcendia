@@ -1,24 +1,25 @@
+<h1 align="center">
+  <br>
+  <a href="/icons/icon.png"><img src="/icons/128x128@2x.png" alt="Transcendia logo" width="200"></a>
+  <br>
+  Transcendia
+  <br>
+</h1>
+
 [![GitHub last commit](https://img.shields.io/github/last-commit/Xylobyte/transcendia/dev)](https://github.com/Xylobyte/transcendia/commits/main)
 [![GitHub Issues](https://img.shields.io/github/issues/Xylobyte/transcendia)](https://github.com/Xylobyte/transcendia/issues)
 [![GitHub License](https://img.shields.io/github/license/Xylobyte/transcendia)](LICENSE.txt)
 [![GitHub Release](https://img.shields.io/github/v/release/Xylobyte/transcendia?include_prereleases)](https://github.com/Xylobyte/transcendia/releases)
+![Human-written](https://img.shields.io/badge/code-human--written-2ea44f)
 
-# Transcendia
 
-> **Real-time Screen Translation for Games, Videos, and More**
+> Real-time screen translation for **games**, **videos**, **subtitles**, **and more**
+
+![Transcendia Demo](/screenshots/overlay_image.png)
 
 Transcendia is a lightweight, privacy-focused desktop application that provides instant translation of any text visible
 on your screen. Simply select a region, and watch as translations appear in real-time through an always-on-top overlay
 window.
-
-**Perfect for:**
-
-- Gaming
-- Streaming and video content
-- Language learning
-- Accessibility support
-
-![Transcendia Demo](/screenshots/opus-translated-in-french.jpeg)
 
 ## Features
 
