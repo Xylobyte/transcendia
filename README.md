@@ -22,6 +22,7 @@
    <img src="https://img.shields.io/badge/code-human--written-2ea44f">
 </div>
 
+<div>&nbsp;</div>
 
 > Real-time screen translation for **games**, **videos**, **subtitles**, **and more**
 
