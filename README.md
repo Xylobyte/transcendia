@@ -162,4 +162,5 @@ details.
 ---
 
 **Made
-using [Rust](https://github.com/rust-lang/rust), [egui](https://github.com/emilk/egui), [PaddleOCR](https://github.com/zibo-chen/rust-paddle-ocr)**
+using [Rust](https://github.com/rust-lang/rust), [egui](https://github.com/emilk/egui), [PaddleOCR](https://github.com/zibo-chen/rust-paddle-ocr)
+and [CTranslate2](https://github.com/jkawamoto/ctranslate2-rs)**
