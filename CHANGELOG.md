@@ -9,11 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Planned
 
-- Windows and Linux support
+- Linux support
 - Auto-update functionality
-- In-app settings dialog improvements
 - Performance optimizations
-- Additional language support
+- Better translation quality
 
 ## [1.0.0-beta.2] - 2026-12-XX
 
