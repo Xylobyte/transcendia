@@ -22,7 +22,7 @@ xcap = "0.9"
 image = { version = "0.25", default-features = false, features = ["png"] }
 env_logger = "0.11"
 log = "0.4"
-ocr-rs = "2.4"
+ocr-rs = { version = "2.4", features = ["build-mnn-from-source"] }
 regex = "1.13"
 ct2rs-sys = "0.11"
 tokenizers = "0.23"
@@ -40,7 +40,7 @@ objc2-app-kit = { version = "0.3", default-features = false, features = ["NSWind
 objc2-core-graphics = { version = "0.3", default-features = false, features = ["CGWindow"] }
 
 [target.'cfg(target_os = "windows")'.dependencies]
-ct2rs = { version = "0.11" }
+ct2rs = { version = "0.11", features = ["dnnl", "mkl", "openmp-runtime-intel"] }
 
 [build-dependencies]
 windows_exe_info = { version = "0.5", features = ["build_cfg"] }
