@@ -84,10 +84,7 @@ impl TranscendiaRuntime {
                 }
                 let region = config_lock.region;
                 let resolution_multiplier = config_lock.resolution_multiplier;
-                debug!(
-                    "source_lang: {}, target_lang: {}",
-                    config_lock.source_lang, config_lock.target_lang
-                );
+
                 if translation_engine.source_lang != config_lock.source_lang
                     || translation_engine.target_lang != config_lock.target_lang
                 {
