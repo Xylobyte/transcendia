@@ -73,7 +73,7 @@ I'm working on even more optimizations and functionalities for the next releases
 - Apple Silicon (M-Chip) with macOS 10.13 or newer
 - ~1GB free disk space
 
-### Windows
+### Windows (First version, it might be buggy)
 
 **Download Pre-built Binary**
 
@@ -154,7 +154,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 **Areas where I need help:**
 
-- Windows and Linux platform testing
+- Windows platform testing (I don't have a Windows machine to test on)
 - Translation accuracy improvements
 - Performance optimizations
 
