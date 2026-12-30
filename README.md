@@ -86,6 +86,34 @@ I'm working on even more optimizations and functionalities for the next releases
 - Windows 10 or newer with X64 architecture
 - ~1GB free disk space
 
+## Usage
+
+When the app is launched for the first time, the source language is English and the target is French.
+
+You can change this from the tray icon on the top bar on macOS or in the system tray on Windows. Right-click on it and
+select Configuration.
+
+## Configuration Options
+
+| Setting                                | Description                                            | Options                                           |
+|----------------------------------------|--------------------------------------------------------|---------------------------------------------------|
+| **Source Language**                    | Language to translate from                             | 37 languages (European and Asian)                 |
+| **Target Language**                    | Language to translate text into                        | 37 languages (European and Asian)                 |
+| **Monitor**                            | Which monitor to capture from                          | All available monitors                            |
+| **Translate the entire screen**        | Translate the entire screen or only a region           | Optional custom rectangular selection if disabled |
+| **Text Color**                         | Color of translated text                               | RGBA color picker                                 |
+| **Text background color**              | Color of text background                               | RGBA color picker                                 |
+| **Show translations per second (tps)** | Display the number of translations per second          | Check box                                         |
+| **Resolution multiplier**              | Scale up or down the captured region before processing | A value between 0.2 and 2.0 (default: 1.0)        |
+
+## Privacy & Security
+
+- **Secure Translation**: Uses fully local translation model
+- **Screen Permissions**: Only captures the specific region or screen you select
+- **Local OCR**: Text recognition is performed locally using optimized AI models
+- **No Data Storage**: No screenshots or text content is permanently stored
+- **Open Source**: Full source code available here 😄
+
 ## Building from Source
 
 ### Prerequisites
@@ -116,27 +144,6 @@ I'm working on even more optimizations and functionalities for the next releases
     ```
 
 The built application will be available in `dist/`.
-
-## Configuration Options
-
-| Setting                                | Description                                            | Options                                           |
-|----------------------------------------|--------------------------------------------------------|---------------------------------------------------|
-| **Source Language**                    | Language to translate from                             | 37 languages (European and Asian)                 |
-| **Target Language**                    | Language to translate text into                        | 37 languages (European and Asian)                 |
-| **Monitor**                            | Which monitor to capture from                          | All available monitors                            |
-| **Translate the entire screen**        | Translate the entire screen or only a region           | Optional custom rectangular selection if disabled |
-| **Text Color**                         | Color of translated text                               | RGBA color picker                                 |
-| **Text background color**              | Color of text background                               | RGBA color picker                                 |
-| **Show translations per second (tps)** | Display the number of translations per second          | Check box                                         |
-| **Resolution multiplier**              | Scale up or down the captured region before processing | A value between 0.2 and 2.0 (default: 1.0)        |
-
-## Privacy & Security
-
-- **Secure Translation**: Uses fully local translation model
-- **Screen Permissions**: Only captures the specific region or screen you select
-- **Local OCR**: Text recognition is performed locally using optimized AI models
-- **No Data Storage**: No screenshots or text content is permanently stored
-- **Open Source**: Full source code available here 😄
 
 ## Contributing
 

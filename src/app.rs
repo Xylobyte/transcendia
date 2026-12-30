@@ -109,7 +109,7 @@ impl App {
                     .with_enabled_buttons(WindowButtons::CLOSE | WindowButtons::MAXIMIZE)
                     .with_inner_size(LogicalSize::new(400.0, 520.0));
 
-                attrs = platform_specifics::windows::set_taskbar_icon(attrs)
+                attrs = platform_specifics::windows::set_taskbar_icon(attrs);
             }
             WindowKind::Select => {
                 attrs = attrs
